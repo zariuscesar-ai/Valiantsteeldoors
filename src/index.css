@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Industrial Theme - Light Mode */
+    --background: 0 0% 98%;
+    --foreground: 0 0% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 15%;
+    --primary: 215 25% 27%; /* Steel blue */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 15%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 45%;
+    --accent: 0 0% 96%;
+    --accent-foreground: 0 0% 15%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 90%;
+    --input: 0 0% 90%;
+    --ring: 215 25% 27%;
+    --radius: 0.5rem;
+  }
+
+  .dark, body {
+    /* Industrial Theme - Dark Mode */
+    --background: 0 0% 10%;
+    --foreground: 0 0% 95%;
+    --card: 0 0% 13%;
+    --card-foreground: 0 0% 95%;
+    --popover: 0 0% 13%;
+    --popover-foreground: 0 0% 95%;
+    --primary: 215 25% 27%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 0 0% 18%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 215 25% 27%;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-md border border-white/10;
+  }
+
+  .glass-card-dark {
+    @apply bg-[#2C2C2C]/95 backdrop-blur-md border border-[#A8A8A8]/20;
+  }
+
+  .charcoal-bg {
+    @apply bg-[#2C2C2C];
+  }
+
+  .steel-text {
+    @apply text-[#A8A8A8];
+  }
+
+  .wood-accent {
+    @apply text-[#8B6F47];
+  }
+
+  .steel-border {
+    @apply border-[#A8A8A8];
+  }
+
+  /* Product Image Utilities */
+  .product-img-wrapper {
+    @apply relative w-full aspect-square flex items-center justify-center overflow-hidden bg-white p-4 sm:p-6 rounded-2xl border border-border/50 shadow-sm;
+  }
+
+  .product-img-contain {
+    @apply w-full h-full object-contain drop-shadow-sm;
+  }
+
+  /* Lightbox Utilities */
+  .lightbox-overlay {
+    @apply fixed inset-0 z-[100] bg-black/90 backdrop-blur-sm flex items-center justify-center;
+  }
+
+  .lightbox-controls {
+    @apply absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-4 bg-black/50 text-white px-6 py-3 rounded-full backdrop-blur-md border border-white/10 z-[110];
+  }
+
+  /* Watermark Utilities */
+  .watermark-container {
+    @apply absolute bottom-6 left-1/2 -translate-x-1/2 pointer-events-none z-10 w-[80%] text-center flex flex-col items-center justify-center opacity-20 transition-opacity duration-300 group-hover:opacity-30;
+  }
+
+  .watermark-text {
+    @apply text-foreground font-black tracking-[0.2em] sm:tracking-[0.3em] uppercase text-xl sm:text-2xl md:text-3xl mix-blend-multiply select-none;
+  }
+
+  /* Category Page Styling */
+  .category-heading {
+    @apply text-4xl md:text-5xl font-extrabold text-gray-900 mb-4 tracking-tight;
+  }
+
+  .custom-breadcrumb {
+    @apply flex items-center gap-2 text-sm text-gray-500 font-medium;
+  }
+
+  .breadcrumb-link {
+    @apply flex items-center hover:text-primary transition-colors;
+  }
+
+  .breadcrumb-separator {
+    @apply text-gray-300 mx-1;
+  }
+
+  .breadcrumb-current {
+    @apply text-gray-900 font-bold;
+  }
+
+  .error-state-container {
+    @apply max-w-2xl mx-auto bg-red-50 border border-red-100 rounded-3xl p-12 text-center flex flex-col items-center shadow-sm;
+  }
+
+  .empty-state-container {
+    @apply max-w-3xl mx-auto bg-gray-50 border border-gray-200 rounded-3xl p-16 text-center shadow-inner my-12;
+  }
+
+  .empty-state-title {
+    @apply text-2xl md:text-3xl font-bold text-gray-900 mb-3;
+  }
+
+  .empty-state-text {
+    @apply text-gray-500 text-lg;
+  }
+}
